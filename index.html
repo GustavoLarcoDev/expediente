@@ -5,254 +5,287 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="referrer" content="no-referrer">
-<title>Documentos</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#efe8dc">
+<title>Expediente</title>
 <style>
 :root{
-  --bg:#f3f1ec;--card:#ffffff;--ink:#1b1c1f;--mut:#62656c;--line:#e3dfd6;--soft:#f7f5f0;
-  --navy:#12304f;--navy2:#1d5a7a;--acc:#1d5a7a;
-  --g:#1f7a4d;--g-bg:#e5f3ea;--a:#a86400;--a-bg:#fbefd9;--r:#b42318;--r-bg:#fde8e6;--b:#2457a6;--b-bg:#e6eefb;
-  --shadow:0 1px 2px rgba(20,20,30,.05),0 6px 20px rgba(20,20,30,.06);
+  --mesa:#efe8dc; --tinta:#1f2328; --mut:#5c6370; --linea:#d9d2c4; --papel:#fff;
+  --kraft:#d2ae7c; --kraft2:#c49a62; --manila:#f4e4b8; --manila2:#e2cc8e; --rojo:#b3261e;
+  --azul:#2b63a6; --verde:#2a7a4c; --naranja:#b8611a; --morado:#6d48a8; --gris:#636a73; --amarillo:#8a6d00; --papelc:#6b5a3a;
+  --postit:#fff1a8; --ok:#1f7a45; --warn:#9a5b00;
+  --r:14px; --sombra:0 1px 2px rgba(60,40,10,.10),0 4px 14px rgba(60,40,10,.10);
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#121417;--card:#1c1f23;--ink:#ebecee;--mut:#a2a6ad;--line:#30343a;--soft:#171a1d;
-  --navy:#0e2238;--navy2:#174a66;--acc:#7fb7d8;
-  --g:#5fd394;--g-bg:#173326;--a:#f2b24c;--a-bg:#3a2c12;--r:#ff8b80;--r-bg:#3d1c1a;--b:#8fb4ff;--b-bg:#1c2a44;
-  --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.25)}}
-:root[data-theme="dark"]{--bg:#121417;--card:#1c1f23;--ink:#ebecee;--mut:#a2a6ad;--line:#30343a;--soft:#171a1d;--navy:#0e2238;--navy2:#174a66;--acc:#7fb7d8;--g:#5fd394;--g-bg:#173326;--a:#f2b24c;--a-bg:#3a2c12;--r:#ff8b80;--r-bg:#3d1c1a;--b:#8fb4ff;--b-bg:#1c2a44;--shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.25)}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:96px}
-.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
-button{font:inherit;cursor:pointer;color:inherit}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--mesa);color:var(--tinta);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #1d5fd1;outline-offset:2px}
 .hidden{display:none!important}
+small{font-size:.86em}
+.wrap{max-width:1060px;margin:0 auto;padding:0 14px}
+h2{font-size:1.25rem;margin:34px 0 10px;scroll-margin-top:190px}
+.pieza,.divisor,.encima{scroll-margin-top:200px}
+.lead{color:var(--mut);margin:6px 0 16px}
 
-/* portada */
-.hero{background:radial-gradient(1200px 400px at 85% -10%,rgba(120,200,220,.35),transparent 60%),linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:34px 0 30px}
-.hero .top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start}
-.kicker{font-size:13px;letter-spacing:.08em;text-transform:uppercase;opacity:.8;margin:0 0 6px}
-.hero h1{font-size:clamp(30px,5.5vw,46px);line-height:1.08;margin:0 0 6px;letter-spacing:-.02em}
-.hero .case{font-size:18px;opacity:.92;margin:0}
-.lock{display:inline-flex;gap:6px;align-items:center;font-size:12.5px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);padding:5px 10px;border-radius:999px;white-space:nowrap}
-.facts{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 22px}
-.fact{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:8px 12px;font-size:14px}
-.fact b{display:block;font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;opacity:.75}
-.status{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:end;background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:16px 18px}
-.status .nums{display:flex;gap:22px;flex-wrap:wrap}
-.status .n{font-size:30px;font-weight:700;line-height:1}
-.status .n small{display:block;font-size:13px;font-weight:500;opacity:.85;margin-top:4px}
-.bar{display:flex;height:10px;border-radius:999px;overflow:hidden;margin-top:14px;background:rgba(255,255,255,.15)}
-.bar i{display:block;height:100%}
-.hero .btn{background:#fff;color:var(--navy);border:0;border-radius:10px;padding:11px 16px;font-weight:600;box-shadow:0 2px 10px rgba(0,0,0,.15)}
-.hero .btn.sec{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25);box-shadow:none}
-.hero .acts{display:flex;gap:8px;flex-wrap:wrap}
-@media (max-width:640px){.status{grid-template-columns:1fr}}
+/* barra de arriba con el buscador */
+.top{position:sticky;top:0;z-index:20;background:rgba(239,232,220,.96);backdrop-filter:saturate(1.4) blur(8px);-webkit-backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--linea)}
+.top .wrap{padding-top:calc(8px + env(safe-area-inset-top));padding-bottom:10px}
+.marca{display:flex;align-items:baseline;gap:8px;margin-bottom:8px}
+.marca b{font-size:1.05rem}.marca span{color:var(--mut);font-size:.9rem}
+.busca{position:relative}
+.busca input{width:100%;min-height:48px;border:2px solid #b9ad97;border-radius:12px;background:#fff;padding:10px 46px 10px 44px;font:inherit;font-size:1.05rem}
+.busca input:focus{border-color:#1d5fd1;outline:none}
+.busca svg.lupa{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:#6b6252}
+.busca button.x{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:40px;height:40px;border:0;background:none;border-radius:10px;font-size:1.4rem;color:#6b6252}
+.atajos{display:flex;gap:8px;overflow-x:auto;padding:8px 0 0;scrollbar-width:none}
+.atajos::-webkit-scrollbar{display:none}
+.atajos button{flex:0 0 auto;min-height:36px;border:1px solid #c8bca6;background:#fff;border-radius:999px;padding:6px 12px;font-size:.92rem;white-space:nowrap}
+.atajos button.fuerte{background:#1f2328;color:#fff;border-color:#1f2328}
 
-/* navegación */
-.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
-.nav a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
-.nav a:hover{border-color:var(--mut)}
+/* el sobre */
+.sobre{position:relative;margin:18px 0 8px;border-radius:10px;background:linear-gradient(160deg,var(--kraft),var(--kraft2));box-shadow:var(--sombra);padding:18px 18px 58px;overflow:hidden;min-height:200px}
+.sobre:before{content:"";position:absolute;inset:0;background:linear-gradient(155deg,transparent 49.6%,rgba(0,0,0,.08) 50%,transparent 50.4%),linear-gradient(25deg,transparent 49.6%,rgba(0,0,0,.06) 50%,transparent 50.4%);pointer-events:none}
+.remite{position:relative;font-size:.84rem;line-height:1.3;color:#3d2c12;max-width:60%}
+.estampilla{position:absolute;right:16px;top:14px;width:62px;height:72px;border:2px dashed #7b5a2d;border-radius:4px;display:grid;place-items:center;font-size:.62rem;font-weight:700;color:#5b3f17;text-align:center;line-height:1.1;background:rgba(255,255,255,.25)}
+.marcaSobre div{white-space:nowrap}
+.marcaSobre{position:relative;text-align:center;margin:30px 70px 0 0;font-family:"Courier New",Courier,monospace;font-weight:700;font-size:.78rem;color:#3d2c12}
+@media (max-width:360px){.marcaSobre{font-size:.64rem}}
+.nota-sobre{color:var(--mut);font-size:.86rem;margin:6px 2px 10px}
+.etiqueta{position:relative;margin:12px auto 6px;max-width:430px;background:#fffdf7;border-radius:6px;padding:12px 16px;box-shadow:0 1px 3px rgba(0,0,0,.18);font-family:"Courier New",Courier,monospace;font-size:.95rem;line-height:1.35}
+.etiqueta b{font-family:inherit}
+.sello{position:absolute;right:16px;bottom:14px;transform:rotate(-5deg);border:3px solid var(--rojo);color:var(--rojo);border-radius:6px;padding:3px 9px;font-weight:800;font-size:.78rem;letter-spacing:.06em;background:rgba(255,255,255,.35)}
+.cifras{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.cifras div{background:#fff;border-radius:12px;padding:8px 12px;box-shadow:var(--sombra);min-width:96px}
+.cifras b{display:block;font-size:1.3rem;line-height:1.1}
+.cifras small{color:var(--mut)}
+.hechos{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.hechos span{background:rgba(255,255,255,.7);border:1px solid var(--linea);border-radius:999px;padding:3px 10px;font-size:.86rem}
 
-/* secciones */
-section{padding:34px 0 6px;scroll-margin-top:60px}
-h2{font-size:24px;margin:0 0 4px;letter-spacing:-.01em}
-.lead{color:var(--mut);margin:0 0 18px;max-width:720px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+/* la pila de piezas (lo que va dentro, en orden) */
+.pila{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.pieza>details{background:var(--manila);border:1px solid var(--manila2);border-radius:4px var(--r) var(--r) var(--r);box-shadow:var(--sombra);position:relative;margin-top:16px}
+.pieza>details:before{content:attr(data-pestana);position:absolute;left:-1px;top:-24px;height:24px;padding:3px 14px 0;border:1px solid var(--manila2);border-bottom:0;border-radius:8px 8px 0 0;background:var(--manila);font-size:.8rem;font-weight:700;color:#5a4a20}
+.pieza summary{list-style:none;display:flex;gap:12px;align-items:center;padding:14px 14px 14px 12px;min-height:64px;cursor:pointer}
+.pieza summary::-webkit-details-marker{display:none}
+.pieza .barra{width:8px;align-self:stretch;border-radius:4px;background:var(--c)}
+.pieza .pt{flex:1;min-width:0}
+.pieza .pt b{display:block;font-size:1.06rem}
+.pieza .pt small{display:block;color:var(--mut)}
+.pieza .quien{display:inline-block;margin-top:4px;font-size:.8rem;color:#493b14;background:rgba(255,255,255,.65);border-radius:999px;padding:1px 9px}
+.estado{flex:0 0 auto;font-size:.8rem;font-weight:700;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.estado.ok{background:#dff3e6;color:var(--ok)}.estado.falta{background:#fff0c2;color:var(--warn)}.estado.abog{background:#e9eef6;color:#2d4b78}
+.nw{white-space:nowrap}
+.chev{transition:transform .2s}.pieza details[open] .chev{transform:rotate(90deg)}
+/* en el teléfono, el estado va debajo del título para que el título tenga todo el ancho */
+@media (max-width:430px){.pieza summary{display:grid;grid-template-columns:8px minmax(0,1fr) auto;column-gap:12px;row-gap:6px}.pieza .barra{grid-column:1;grid-row:1/3}.pieza .pt{grid-column:2;grid-row:1}.pieza .estado{grid-column:2;grid-row:2;justify-self:start}.pieza .chev{grid-column:3;grid-row:1/3;align-self:center}}
+.pz-body{padding:0 14px 16px}
+.pz-body>p{margin:0 0 12px}
+.c-azul{--c:var(--azul)}.c-verde{--c:var(--verde)}.c-naranja{--c:var(--naranja)}.c-morado{--c:var(--morado)}.c-gris{--c:var(--gris)}.c-amarillo{--c:var(--amarillo)}.c-papel{--c:var(--papelc)}
 
-/* partes del caso */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
-.f{padding:16px;display:flex;flex-direction:column;gap:10px;border-top:5px solid var(--line)}
-.f.debil{border-top-color:var(--r)}.f.media{border-top-color:var(--a)}.f.fuerte{border-top-color:var(--g)}.f.listo{border-top-color:var(--b)}
-.f .hd{display:flex;gap:12px;align-items:center}
-.ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;flex:none;background:var(--soft);color:var(--acc)}
-.f.debil .ic{background:var(--r-bg);color:var(--r)}.f.media .ic{background:var(--a-bg);color:var(--a)}.f.fuerte .ic{background:var(--g-bg);color:var(--g)}.f.listo .ic{background:var(--b-bg);color:var(--b)}
-.f h3{font-size:17px;margin:0;line-height:1.25}
-.badge{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.02em;padding:3px 9px;border-radius:999px;margin-top:3px}
-.badge.debil{background:var(--r-bg);color:var(--r)}.badge.media{background:var(--a-bg);color:var(--a)}.badge.fuerte{background:var(--g-bg);color:var(--g)}.badge.listo{background:var(--b-bg);color:var(--b)}
-.f p{margin:0;font-size:15px}
-.falta{display:flex;gap:8px;font-size:14.5px;background:var(--soft);border-radius:10px;padding:9px 11px}
-.falta b{color:var(--a)}
-.f.debil .falta b{color:var(--r)}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{font:600 12.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;padding:7px 9px;border-radius:8px;border:1px solid var(--line);background:var(--card)}
-.chip:hover{border-color:var(--acc);color:var(--acc)}
-.vote{display:flex;gap:8px;margin-top:auto;padding-top:4px}
-.vote button{flex:1;padding:10px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font-weight:600;font-size:14.5px}
-.vote .ok[aria-pressed="true"]{background:var(--g);border-color:var(--g);color:#fff}
-.vote .rf[aria-pressed="true"]{background:var(--a);border-color:var(--a);color:#fff}
-:root[data-theme="dark"] .vote [aria-pressed="true"]{color:#111}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .vote [aria-pressed="true"]{color:#111}}
-textarea{width:100%;font:inherit;font-size:15px;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:74px;resize:vertical}
-textarea:focus{outline:2px solid var(--acc);outline-offset:1px;border-color:transparent}
+/* formularios que prepara la abogada */
+.encima{background:#fff;border-radius:12px;padding:10px 12px;margin:0 0 14px;border:1px dashed #b7a77d}
+.encima b{display:block;font-size:.9rem;margin-bottom:6px}
+.encima ol{margin:0;padding-left:22px}
+.encima li{margin:2px 0}
 
-/* lo que falta */
-.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
-.who .card{padding:16px}
-.who h3{font-size:16px;margin:0 0 10px;display:flex;align-items:center;gap:8px}
-.who .cnt{font-size:12px;font-weight:700;background:var(--a-bg);color:var(--a);border-radius:999px;padding:2px 8px}
-.who ul{list-style:none;margin:0;padding:0}
-.who li{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
-.who li:first-child{border-top:0}
-.box{width:18px;height:18px;border:2px solid var(--line);border-radius:5px;flex:none;margin-top:2px}
+/* separadores con pestaña de color */
+.divisor{background:#fff;border-radius:12px;margin:0 0 14px;box-shadow:0 1px 2px rgba(0,0,0,.06);overflow:hidden}
+.pestana{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:10px 12px;background:color-mix(in srgb,var(--c) 12%,#fff);border-left:8px solid var(--c)}
+.pestana b{display:block}.pestana small{display:block;color:var(--mut)}
+.pestana .n{margin-left:auto;font-size:.8rem;color:var(--mut);white-space:nowrap}
+.nivel{display:inline-block;font-size:.72rem;font-weight:700;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:1px}
+.nivel.fuerte,.nivel.listo{background:#dff3e6;color:var(--ok)}.nivel.media{background:#fff0c2;color:var(--warn)}.nivel.debil{background:#fde2df;color:var(--rojo)}
+.div-texto{padding:8px 12px 0;margin:0;color:var(--mut);font-size:.93rem}
+.grupo{border-top:1px solid #eee7da}
+.grupo>.pestana{border-left-width:5px;background:#fbf8f2}
+.papeles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;padding:12px}
+@media (max-width:520px){.papeles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:10px}}
 
-/* preguntas */
-.qs{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
-.q{padding:16px;display:flex;flex-direction:column;gap:10px}
-.q .num{width:28px;height:28px;border-radius:8px;background:var(--b-bg);color:var(--b);display:grid;place-items:center;font-weight:700;font-size:14px;flex:none}
-.q .hd{display:flex;gap:10px;align-items:center}
-.q h3{font-size:16.5px;margin:0}
-.q p{margin:0;font-size:15px;color:var(--ink)}
+/* una hoja (documento) */
+.papel{display:flex;flex-direction:column;text-align:left;border:0;background:none;padding:0;min-width:0}
+.hojita{position:relative;aspect-ratio:612/812;background:#fff;border:1px solid #ddd5c6;border-radius:3px;box-shadow:0 1px 2px rgba(0,0,0,.08),0 6px 14px rgba(0,0,0,.06);overflow:hidden}
+.hojita img{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover;object-position:top;display:block;opacity:0;transition:opacity .25s}
+.hojita img.listo{opacity:1}
+.hojita .ph{position:absolute;inset:0;display:grid;place-items:center;color:#b6ab95;font-weight:700;background:repeating-linear-gradient(180deg,#fff 0 13px,#f3efe7 13px 14px)}
+.hojita .ntab{position:absolute;z-index:2;right:-1px;top:10px;background:var(--c);color:#fff;font-weight:800;font-size:.8rem;padding:2px 7px 2px 9px;border-radius:6px 0 0 6px}
+.papel .tt{margin-top:7px;font-size:.92rem;line-height:1.3;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.papel .pg{font-size:.78rem;color:var(--mut)}
+.papel:hover .hojita{transform:translateY(-2px);box-shadow:0 2px 4px rgba(0,0,0,.1),0 10px 20px rgba(0,0,0,.10)}
+.hojita{transition:transform .15s,box-shadow .15s}
 
-/* fechas */
-.tl{padding:6px 18px}
-.tl ol{list-style:none;margin:0;padding:0;columns:2 320px;column-gap:28px}
-.tl li{break-inside:avoid;display:grid;grid-template-columns:72px 14px minmax(0,1fr);gap:10px;align-items:center;padding:10px 0}
-.tl .d{font-weight:700;font-size:14px;color:var(--acc);text-align:right}
-.tl .dot{width:12px;height:12px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 18%,transparent)}
-.tl li.big .dot{background:var(--r);box-shadow:0 0 0 4px color-mix(in srgb,var(--r) 20%,transparent)}
-.tl li.big .t{font-weight:700}
+/* lo que falta: post-it */
+.postit{background:var(--postit);border-radius:2px 2px 10px 2px;box-shadow:0 2px 6px rgba(80,60,0,.18);padding:10px 11px;font-size:.9rem;line-height:1.35;transform:rotate(-1deg);min-height:120px;display:flex;flex-direction:column;gap:4px}
+.postit:nth-child(even){transform:rotate(1deg)}
+.postit b{font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:#7a5b00}
+.postit.encamino b{color:#2d4b78}
+.postit .q{font-weight:700}
 
-/* documentos */
-details.sec{margin-bottom:10px}
-details.sec>summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;gap:12px;align-items:center;font-weight:600}
-details.sec>summary::-webkit-details-marker{display:none}
-details.sec>summary .n{width:28px;height:28px;border-radius:8px;background:var(--soft);display:grid;place-items:center;font-size:14px;flex:none}
-details.sec>summary .c{margin-left:auto;color:var(--mut);font-weight:500;font-size:14px;white-space:nowrap}
-details.sec>summary .chev{transition:transform .2s;color:var(--mut)}
-details.sec[open]>summary .chev{transform:rotate(90deg)}
-.row{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 16px;border-top:1px solid var(--line)}
-.tab{font:600 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--soft);border-radius:6px;padding:7px 0;text-align:center}
-.row .t{min-width:0;font-size:15px}
-.row .t div{overflow-wrap:anywhere}
-.row small{color:var(--mut);font-size:12.5px}
-.ra{display:flex;gap:6px}
-.ra button{padding:7px 11px;border-radius:8px;border:1px solid var(--line);background:var(--card);font-size:14px}
-@media (max-width:560px){.row{grid-template-columns:46px minmax(0,1fr)}.ra{grid-column:2}}
-.prog{height:3px;background:var(--line);border-radius:2px;margin-top:6px;overflow:hidden;display:none}
-.prog i{display:block;height:100%;width:0;background:var(--acc);transition:width .15s}
-.zip{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 16px;margin-bottom:12px}
-.zip button,.otros button{padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:600}
+/* copias de documentos que ya están en otra parte */
+.refs{display:flex;flex-wrap:wrap;gap:8px;padding:12px}
+.ref{min-height:44px;border:1px solid #cfc5b2;background:#fbf8f2;border-radius:10px;padding:6px 12px;text-align:left}
+.ref b{margin-right:6px}
 
-/* barra de envío */
-.send{position:fixed;left:0;right:0;bottom:0;z-index:8;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line)}
-.send .wrap{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:0}
-.send .txt{font-size:14.5px;color:var(--mut)}
-.send .txt b{color:var(--ink)}
-.send .btns{display:flex;gap:8px}
-.send button{border-radius:12px;padding:12px 16px;font-weight:700;border:1px solid var(--line);background:var(--card)}
-.send .wa{background:#1fa855;border-color:#1fa855;color:#fff;display:inline-flex;gap:8px;align-items:center}
-.send .wa:disabled{opacity:.45;cursor:default}
-@media (max-width:560px){.send .txt{display:none}.send .btns{flex:1}.send .wa{flex:1;justify-content:center}}
+/* sobre sellado del médico */
+.sellado{display:flex;gap:12px;align-items:center;margin:12px;padding:12px;border-radius:10px;background:#f6efe2;border:1px solid #e0d2b4}
+.sellado .mini{width:64px;height:44px;flex:0 0 auto;border-radius:4px;background:linear-gradient(160deg,#e9dcc0,#d8c49b);position:relative;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.sellado .mini:after{content:"";position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px;border-radius:50%;background:var(--rojo)}
 
-/* mensajes y visor */
-#msg{max-width:560px;margin:80px auto;padding:24px;text-align:center}
-#msg h1{font-size:21px;margin:0 0 8px}
-#msg p{margin:0;color:var(--mut)}
-#visor{position:fixed;inset:0;background:rgba(10,11,13,.85);display:flex;flex-direction:column;z-index:20}
-#visor .vb{display:flex;gap:8px;align-items:center;padding:10px 12px;background:var(--card);border-bottom:1px solid var(--line)}
-#visor .vb b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
-#visor .vb button{padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);font-size:14px}
-#visor .vb .x{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
-#visor iframe{flex:1;border:0;width:100%;background:#525659}
-#aviso{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;z-index:30;opacity:0;transition:opacity .2s;pointer-events:none}
-footer{color:var(--mut);font-size:13px;padding:30px 0 10px}
+/* secciones de abajo */
+.tarjeta{background:#fff;border-radius:var(--r);box-shadow:var(--sombra);padding:14px 16px;margin-bottom:12px}
+.pend-grupo h3{margin:0 0 8px;font-size:1.05rem}
+.pend-grupo ul{list-style:none;margin:0;padding:0}
+.pend-grupo li{display:flex;gap:10px;padding:8px 0;border-top:1px solid #f0ebe1}
+.pend-grupo li:first-child{border-top:0}
+.pend-grupo .cuadro{flex:0 0 18px;height:18px;border:2px solid #9a8f7b;border-radius:4px;margin-top:2px}
+.pend-grupo .donde{display:block;font-size:.82rem;color:var(--mut)}
+.etq{font-size:.72rem;font-weight:700;border-radius:999px;padding:1px 8px;background:#e9eef6;color:#2d4b78;margin-left:6px;white-space:nowrap}
+.preg{background:var(--postit);border-radius:3px 3px 14px 3px;box-shadow:0 2px 6px rgba(80,60,0,.16);padding:12px 14px;margin-bottom:12px}
+.preg h3{margin:0 0 4px;font-size:1rem}
+.preg p{margin:0 0 8px}
+textarea{width:100%;min-height:70px;border:1px solid #cdbf9f;border-radius:10px;padding:8px 10px;font:inherit;background:#fffdf5;resize:vertical}
+.linea{list-style:none;margin:0;padding:0;position:relative}
+.linea:before{content:"";position:absolute;left:11px;top:6px;bottom:6px;width:2px;background:#cdbf9f}
+.linea li{position:relative;padding:0 0 14px 34px}
+.linea li:before{content:"";position:absolute;left:5px;top:5px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--azul)}
+.linea b{display:block}
+.como li{margin:6px 0}
+details.plegable>summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+
+/* resultados del buscador */
+.res-cab{margin:16px 0 8px;color:var(--mut)}
+.res{display:flex;gap:12px;align-items:center;background:#fff;border-radius:12px;box-shadow:var(--sombra);padding:10px;margin-bottom:10px}
+.res .hojita{width:62px;flex:0 0 62px;border-radius:2px}
+.res .hojita .ntab{display:none}
+.res .info{flex:1;min-width:0}
+.res .info b{display:block;line-height:1.25}
+.res .info small{display:block;color:var(--mut)}
+.res .acc{display:flex;flex-direction:column;gap:6px}
+.res .acc button,.btn{min-height:44px;min-width:44px;border:1px solid #c9bea8;background:#fff;border-radius:10px;padding:6px 12px;font-weight:600}
+.btn.prim{background:#1f2328;border-color:#1f2328;color:#fff}
+.res.falta{background:var(--postit)}
+.vacio{background:#fff;border-radius:12px;padding:18px;box-shadow:var(--sombra)}
+
+/* hoja de detalle */
+.capa{position:fixed;inset:0;background:rgba(20,16,8,.45);z-index:40;display:flex;align-items:flex-end;justify-content:center}
+.hoja{background:#fff;width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -6px 30px rgba(0,0,0,.25)}
+@media (min-width:700px){.capa{align-items:center}.hoja{border-radius:18px}}
+.hoja .cab{display:flex;gap:10px;align-items:flex-start}
+.hoja .cab h3{margin:0;font-size:1.15rem;flex:1}
+.cerrar{width:44px;height:44px;border:0;background:#f1ede6;border-radius:50%;font-size:1.3rem;flex:0 0 auto}
+.hoja .grande{display:flex;gap:14px;margin:12px 0}
+.hoja .grande .hojita{width:130px;flex:0 0 130px}
+.hoja .meta{color:var(--mut);font-size:.9rem}
+.hoja .en{font-size:.86rem;color:var(--mut);margin:6px 0 0}
+.hoja .desc{margin:10px 0}
+.acciones{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.acciones .btn{flex:1 1 140px}
+.prog{height:4px;background:#eee;border-radius:2px;overflow:hidden;display:none;margin-top:6px}
+.prog i{display:block;height:100%;width:0;background:#1d5fd1;transition:width .15s}
+
+/* visor de PDF (computadora) */
+#visor{position:fixed;inset:0;z-index:50;background:#2b2b2b;display:flex;flex-direction:column}
+#visor .vb{display:flex;gap:8px;align-items:center;padding:8px 10px;background:#1f1f1f;color:#fff}
+#visor .vb b{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#visor .vb button{min-height:40px;border:0;border-radius:8px;padding:6px 12px;background:#3a3a3a;color:#fff}
+#visor iframe{flex:1;border:0;background:#fff}
+
+/* aviso y barra de notas */
+#aviso{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#1f2328;color:#fff;border-radius:12px;padding:10px 16px;z-index:60;opacity:0;transition:opacity .25s;pointer-events:none;max-width:90vw;text-align:center}
+.enviar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#1f2328;color:#fff;padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px;align-items:center;justify-content:center}
+.enviar span{font-size:.92rem}
+.enviar button{min-height:44px;border:0;border-radius:10px;padding:6px 14px;font-weight:700}
+.enviar .wa{background:#25d366;color:#08331a}.enviar .cp{background:#3a3f46;color:#fff}
+.pie{color:var(--mut);font-size:.85rem;margin:30px 0 120px;text-align:center}
+#msg{max-width:560px;margin:18vh auto;padding:0 20px;text-align:center}
+#msg h1{font-size:1.4rem}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-<div id="msg" class="card"><h1>Abriendo…</h1><p>Descifrando el expediente.</p></div>
+<div id="msg"><h1>Abriendo el expediente…</h1><p>Un momento.</p></div>
 
 <div id="app" class="hidden">
-  <header class="hero">
-    <div class="wrap">
-      <div class="top">
-        <div>
-          <p class="kicker" id="abogada"></p>
-          <h1 id="pareja"></h1>
-          <p class="case" id="caso"></p>
-        </div>
-        <span class="lock"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Privado y cifrado · no reenviar</span>
-      </div>
-      <div class="facts" id="hechos"></div>
-      <div class="status">
-        <div>
-          <div class="nums" id="nums"></div>
-          <div class="bar" id="bar"></div>
-        </div>
-        <div class="acts">
-          <button class="btn" id="verIndice">Ver índice completo</button>
-          <button class="btn sec" onclick="document.getElementById('documentos').scrollIntoView({behavior:'smooth'})">Documentos</button>
-        </div>
-      </div>
+  <header class="top"><div class="wrap">
+    <div class="marca"><b>Expediente</b><span id="sub"></span></div>
+    <div class="busca">
+      <svg class="lupa" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/></svg>
+      <input id="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Buscar un documento" placeholder="Buscar: acta, pasaporte, W-2, renta, fotos…">
+      <button class="x hidden" id="qx" aria-label="Borrar la búsqueda">×</button>
     </div>
-  </header>
-
-  <nav class="nav"><div class="wrap">
-    <a href="#partes" data-go>Partes del caso</a>
-    <a href="#falta" data-go>Lo que falta</a>
-    <a href="#preguntas" data-go>Preguntas</a>
-    <a href="#fechas" data-go>Historia</a>
-    <a href="#documentos" data-go>Documentos</a>
-  </div></nav>
+    <div class="atajos" id="atajos"></div>
+  </div></header>
 
   <main class="wrap">
-    <section id="partes">
-      <h2>¿Qué tan fuerte está cada parte?</h2>
-      <p class="lead">Así vemos lo que hemos reunido, empezando por lo más débil. Toque <b>Está bien</b> o <b>Reforzar</b> en cada parte y díganos qué falta. Los números abren el documento.</p>
-      <div class="grid" id="factores"></div>
-    </section>
-
-    <section id="falta">
-      <h2>Lo que todavía falta</h2>
-      <p class="lead">Lo estamos consiguiendo. Si algo es urgente o no hace falta, díganoslo abajo en «Otros comentarios».</p>
-      <div class="who" id="faltan"></div>
-    </section>
-
-    <section id="preguntas">
-      <h2>Preguntas para usted</h2>
-      <p class="lead">Puede contestar aquí mismo; las respuestas van en el mensaje que nos manda al final.</p>
-      <div class="qs" id="qs"></div>
-      <div class="card otros" style="padding:16px;margin-top:14px">
-        <h3 style="margin:0 0 8px;font-size:16.5px">Otros comentarios</h3>
-        <textarea id="otros" placeholder="Cualquier otra cosa que debamos conseguir, corregir o reforzar…"></textarea>
+    <section id="resultados" class="hidden" aria-live="polite"></section>
+    <div id="vista">
+      <div class="sobre" id="sobre">
+        <div class="remite" id="remite"></div>
+        <div class="estampilla" aria-hidden="true">USCIS<br>CORREO<br>CON<br>RASTREO</div>
+        <div class="marcaSobre" id="marcaSobre"></div>
+        <div class="etiqueta" id="para"></div>
+        <div class="sello" id="sello"></div>
       </div>
-    </section>
+      <p class="nota-sobre" id="notaSobre"></p>
+      <div class="hechos" id="hechos"></div>
+      <div class="cifras" id="cifras"></div>
+      <h2 id="dentro">Lo que va dentro, en orden</h2>
+      <p class="lead" id="notaOrden"></p>
+      <ol class="pila" id="pila"></ol>
 
-    <section id="fechas">
-      <h2>Nuestra historia en fechas</h2>
-      <p class="lead">Todo en 2026, según la evidencia del paquete.</p>
-      <div class="card tl"><ol id="linea"></ol></div>
-    </section>
+      <h2 id="pendientes">Lo que falta</h2>
+      <p class="lead">Lo que todavía hay que conseguir, por persona. En la carpeta salen como post-its amarillos en su lugar.</p>
+      <div id="pend"></div>
 
-    <section id="documentos">
-      <h2>Todos los documentos</h2>
-      <p class="lead" id="docsLead"></p>
-      <div class="card zip"><div><b>Descargar todo</b><br><small style="color:var(--mut)" id="zipMeta"></small><div class="prog" id="p-zip"><i></i></div></div><button id="zip">Descargar todo (.zip)</button></div>
-      <div id="secciones"></div>
-    </section>
-    <footer>Los documentos se descifran en su navegador; el servidor solo guarda archivos cifrados. Lo que usted marca o escribe se guarda solo en este navegador hasta que lo envía.</footer>
-  </main>
+      <h2 id="preguntas">Preguntas para la abogada</h2>
+      <p class="lead" id="qsLead">Puede responder aquí; las respuestas se mandan con el botón de abajo.</p>
+      <div id="qs"></div>
+      <div class="preg"><h3>Otros comentarios</h3><textarea id="otros" placeholder="Cualquier otra cosa que quiera decirnos"></textarea></div>
 
-  <div class="send"><div class="wrap">
-    <div class="txt" id="sendTxt"></div>
-    <div class="btns">
-      <button id="copiar">Copiar</button>
-      <button class="wa" id="enviar"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg><span id="enviarTxt">Enviar</span></button>
+      <h2 id="despues">Después de enviarlo</h2>
+      <div class="tarjeta"><ol class="linea" id="linea"></ol></div>
+
+      <div id="comoBox" class="hidden">
+        <h2>Cómo arman el expediente los abogados</h2>
+        <div class="tarjeta"><ul class="como" id="como"></ul></div>
+      </div>
+
+      <h2>Su historia</h2>
+      <details class="tarjeta plegable"><summary>La relación en fechas</summary><ol class="linea" id="historia"></ol></details>
+
+      <div class="tarjeta"><b>Descargar todo</b><br><small id="zipMeta" style="color:var(--mut)"></small>
+        <div class="acciones"><button class="btn" id="zip">Descargar todo (.zip)</button><button class="btn" id="verIndice">Ver el índice en PDF</button></div>
+        <div class="prog" id="p-zip"><i></i></div></div>
     </div>
-  </div></div>
+    <p class="pie" id="pie"></p>
+  </main>
 </div>
 
-<div id="visor" class="hidden">
-  <div class="vb"><b id="vTitulo"></b><button id="vBajar">Descargar</button><button id="vTab">Abrir aparte</button><button class="x" id="vCerrar">Cerrar</button></div>
+<div class="capa hidden" id="capa" role="dialog" aria-modal="true" aria-labelledby="hTit">
+  <div class="hoja" id="hoja"></div>
+</div>
+<div id="visor" class="hidden" role="dialog" aria-modal="true" aria-label="Documento">
+  <div class="vb"><b id="vTitulo"></b><button id="vTab">Abrir aparte</button><button id="vBajar">Descargar</button><button id="vCerrar" aria-label="Cerrar">✕</button></div>
   <iframe id="vFrame" title="Documento"></iframe>
 </div>
-<div id="aviso"></div>
+<div class="enviar hidden" id="enviar"><span id="envTxt"></span><button class="wa" id="wa">Enviar</button><button class="cp" id="copiar">Copiar</button></div>
+<div id="aviso" role="status"></div>
 
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
-const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;};
-let KEY=null, M=null, R=null, DOCS={}; const cache=new Map();
+// «I-485», «G-1450»: el número de un formulario nunca se parte al final de la línea
+const FORM=/([A-Z]{1,2}-\d{2,4}[A-Z]?)/;
+function ponerTexto(e,txt){
+  txt=String(txt); if(!FORM.test(txt)){ e.textContent=txt; return; }
+  e.textContent='';
+  txt.split(FORM).forEach((parte,i)=>{ if(!parte) return; if(i%2){ const s=document.createElement('span'); s.className='nw'; s.textContent=parte; e.appendChild(s); } else e.appendChild(document.createTextNode(parte)); });
+}
+const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)ponerTexto(e,txt);return e;};
+let KEY=null,M=null,R=null,K=null;
+const DOCS={}, LUGAR={}, COLOR={}, PEND=[], NOTAS=[];
+const cache=new Map(), miniCache=new Map();
 
 /* ---------- cifrado ---------- */
 function b64u(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return Uint8Array.from(atob(s),c=>c.charCodeAt(0));}
@@ -261,25 +294,52 @@ function fallo(t,d){$('app').classList.add('hidden');const m=$('msg');m.classLis
 async function bajarCifrado(url,total,onp){
   const r=await fetch(url,{cache:'no-cache'}); if(!r.ok) throw new Error('HTTP '+r.status);
   if(!r.body||!onp) return new Uint8Array(await r.arrayBuffer());
-  const rd=r.body.getReader(), partes=[]; let n=0;
+  const rd=r.body.getReader(),partes=[]; let n=0;
   for(;;){const {done,value}=await rd.read(); if(done)break; partes.push(value); n+=value.length; onp(Math.min(1,n/(total||n)));}
   const u=new Uint8Array(n); let o=0; for(const p of partes){u.set(p,o);o+=p.length;} return u;
 }
 async function descifrar(u){return new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:u.subarray(0,12)},KEY,u.subarray(12)));}
+// un PDF se baja una sola vez aunque lo pidan dos botones a la vez (la hoja lo pide por adelantado)
+const enCurso=new Map();
 async function doc(d,bar){
   if(cache.has(d.f)) return cache.get(d.f);
-  if(bar){bar.style.display='block';bar.firstChild.style.width='0';}
+  if(bar){bar.style.display='block';bar.firstChild.style.width=enCurso.has(d.f)?'60%':'0';}
   try{
-    const u=await bajarCifrado('d/'+d.f+'?v='+d.v,d.bytes+28,bar?(x=>bar.firstChild.style.width=(x*100).toFixed(0)+'%'):null);
-    const datos=await descifrar(u);
-    const res={datos,url:URL.createObjectURL(new Blob([datos],{type:'application/pdf'})),nombre:d.ruta.split('/').pop()};
-    cache.set(d.f,res); return res;
+    if(!enCurso.has(d.f)) enCurso.set(d.f,(async()=>{
+      const u=await bajarCifrado('d/'+d.f+'?v='+d.v,d.bytes+28,bar?(x=>bar.firstChild.style.width=(x*100).toFixed(0)+'%'):null);
+      const datos=await descifrar(u);
+      const res={datos,url:URL.createObjectURL(new Blob([datos],{type:'application/pdf'})),nombre:d.ruta.split('/').pop()};
+      cache.set(d.f,res); return res;
+    })().finally(()=>enCurso.delete(d.f)));
+    return await enCurso.get(d.f);
   }finally{ if(bar) setTimeout(()=>bar.style.display='none',300); }
 }
 function descargar(url,nombre){const a=document.createElement('a');a.href=url;a.download=nombre;document.body.appendChild(a);a.click();a.remove();}
 const movil=()=>matchMedia('(max-width:700px)').matches||/iPhone|iPad|Android/i.test(navigator.userAgent);
-function aviso(t){const a=$('aviso');a.textContent=t;a.style.opacity=1;clearTimeout(aviso.t);aviso.t=setTimeout(()=>a.style.opacity=0,2600);}
+function aviso(t){const a=$('aviso');a.textContent=t;a.style.opacity=1;clearTimeout(aviso.t);aviso.t=setTimeout(()=>a.style.opacity=0,2800);}
 
+/* ---------- miniaturas (la primera hoja de cada PDF, cifrada) ---------- */
+let cola=[],activas=0;
+function pedirMini(img,d){ cola.push([img,d]); bombear(); }
+function bombear(){
+  while(activas<4&&cola.length){ const [img,d]=cola.shift(); activas++;
+    cargarMini(d).then(u=>{ img.onload=()=>img.classList.add('listo'); img.src=u; if(img.complete&&img.naturalWidth) img.classList.add('listo'); }).catch(e=>console.error(e)).finally(()=>{activas--;bombear();}); }
+}
+function cargarDentro(nodo){ nodo.querySelectorAll('img[data-tab]:not([src])').forEach(img=>{ const d=DOCS[img.dataset.tab]; if(d&&!img.dataset.pedida){ img.dataset.pedida='1'; pedirMini(img,d); } }); }
+async function cargarMini(d){
+  if(miniCache.has(d.t)) return miniCache.get(d.t);
+  const p=(async()=>URL.createObjectURL(new Blob([await descifrar(await bajarCifrado('d/'+d.t+'?v='+d.v))],{type:'image/jpeg'})))();
+  miniCache.set(d.t,p); return p;
+}
+// las miniaturas de una pieza se cargan al abrirla (evento toggle); las del buscador y la hoja de detalle, en el acto
+function hojita(d,ya){
+  const h=el('div','hojita'), ph=el('span','ph',d?d.tab:''); ph.setAttribute('aria-hidden','true'); h.append(ph);
+  if(d&&d.t){ const img=el('img'); img.alt=''; img.dataset.tab=d.tab; h.appendChild(img); if(ya){ img.dataset.pedida='1'; pedirMini(img,d); } }
+  if(d&&d.tab) h.appendChild(el('span','ntab',d.tab));
+  return h;
+}
+
+/* ---------- abrir, enviar y descargar ---------- */
 let actual=null;
 async function ver(d,bar,btn){
   const w=movil()?window.open('','_blank'):null;
@@ -287,7 +347,7 @@ async function ver(d,bar,btn){
   try{
     const r=await doc(d,bar);
     if(w){ w.location.href=r.url; return; }
-    actual={d,r}; $('vTitulo').textContent=(d.tab?d.tab+' · ':'')+d.titulo; $('vFrame').src=r.url;
+    actual={d,r}; $('vTitulo').textContent=(d.tab?d.tab+' · ':'')+titulo(d); $('vFrame').src=r.url;
     $('visor').classList.remove('hidden'); document.body.style.overflow='hidden';
   }catch(e){ if(w) w.close(); console.error(e); aviso('No se pudo abrir. Intente de nuevo.'); }
   finally{ if(btn) btn.disabled=false; }
@@ -297,19 +357,30 @@ async function bajar(d,bar,btn){
   try{ const r=await doc(d,bar); descargar(r.url,r.nombre); }catch(e){ console.error(e); aviso('No se pudo descargar. Intente de nuevo.'); }
   finally{ if(btn) btn.disabled=false; }
 }
+async function compartir(d,bar,btn){
+  if(btn) btn.disabled=true;
+  try{
+    const r=await doc(d,bar);
+    const file=new File([r.datos],r.nombre,{type:'application/pdf'});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){
+      try{ await navigator.share({files:[file],title:(d.tab?d.tab+' · ':'')+titulo(d)}); }
+      catch(e){ if(e.name==='NotAllowedError'){ aviso('Listo. Toque «Enviar» otra vez.'); if(btn) btn.textContent='Enviar ahora'; } else if(e.name!=='AbortError') aviso('No se pudo compartir.'); }
+    }else{ descargar(r.url,r.nombre); aviso('Se descargó: adjúntelo en WhatsApp o en el correo.'); }
+  }catch(e){ console.error(e); aviso('No se pudo preparar el archivo.'); }
+  finally{ if(btn) btn.disabled=false; }
+}
 $('vCerrar').onclick=()=>{ $('visor').classList.add('hidden'); $('vFrame').src='about:blank'; document.body.style.overflow=''; };
 $('vBajar').onclick=()=>actual&&descargar(actual.r.url,actual.r.nombre);
 $('vTab').onclick=()=>actual&&window.open(actual.r.url,'_blank');
-addEventListener('keydown',e=>{ if(e.key==='Escape'&&!$('visor').classList.contains('hidden')) $('vCerrar').click(); });
 
 /* ---------- ZIP sin compresión ---------- */
 const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
 function crc32(u){let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=CRC[(c^u[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0;}
 function hacerZip(files){
-  const enc=new TextEncoder(), partes=[], central=[]; let off=0;
-  const t=new Date(), hora=(t.getHours()<<11)|(t.getMinutes()<<5)|(t.getSeconds()>>1), dia=((t.getFullYear()-1980)<<9)|((t.getMonth()+1)<<5)|t.getDate();
+  const enc=new TextEncoder(),partes=[],central=[]; let off=0;
+  const t=new Date(),hora=(t.getHours()<<11)|(t.getMinutes()<<5)|(t.getSeconds()>>1),dia=((t.getFullYear()-1980)<<9)|((t.getMonth()+1)<<5)|t.getDate();
   for(const f of files){
-    const nm=enc.encode(f.nombre), crc=crc32(f.datos), sz=f.datos.length, h=new DataView(new ArrayBuffer(30));
+    const nm=enc.encode(f.nombre),crc=crc32(f.datos),sz=f.datos.length,h=new DataView(new ArrayBuffer(30));
     h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(10,hora,true);h.setUint16(12,dia,true);
     h.setUint32(14,crc,true);h.setUint32(18,sz,true);h.setUint32(22,sz,true);h.setUint16(26,nm.length,true);
     partes.push(h.buffer,nm,f.datos);
@@ -318,12 +389,12 @@ function hacerZip(files){
     c.setUint32(16,crc,true);c.setUint32(20,sz,true);c.setUint32(24,sz,true);c.setUint16(28,nm.length,true);c.setUint32(42,off,true);
     central.push(c.buffer,nm); off+=30+nm.length+sz;
   }
-  const cd=central.reduce((a,b)=>a+b.byteLength,0), e=new DataView(new ArrayBuffer(22));
+  const cd=central.reduce((a,b)=>a+b.byteLength,0),e=new DataView(new ArrayBuffer(22));
   e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cd,true);e.setUint32(16,off,true);
   return new Blob([...partes,...central,e.buffer],{type:'application/zip'});
 }
 $('zip').onclick=async()=>{
-  const btn=$('zip'), bar=$('p-zip'); btn.disabled=true; bar.style.display='block';
+  const btn=$('zip'),bar=$('p-zip'); btn.disabled=true; bar.style.display='block';
   const todos=[M.inicio,...M.secciones.flatMap(s=>s.docs)];
   try{ const files=[]; let i=0;
     for(const d of todos){ const r=await doc(d); files.push({nombre:M.zip+'/'+d.ruta,datos:r.datos}); bar.firstChild.style.width=(++i/todos.length*100).toFixed(0)+'%'; }
@@ -332,125 +403,333 @@ $('zip').onclick=async()=>{
   finally{ btn.disabled=false; setTimeout(()=>bar.style.display='none',600); }
 };
 
-/* ---------- comentarios de la abogada (solo en este navegador hasta enviarlos) ---------- */
-const CLAVE='expediente-comentarios-v1';
-let C={f:{},q:{},otros:''};
-try{ C=Object.assign(C,JSON.parse(localStorage.getItem(CLAVE)||'{}')); }catch(e){}
-function guardar(){ try{ localStorage.setItem(CLAVE,JSON.stringify(C)); }catch(e){} actualizarEnvio(); }
+/* ---------- notas (se guardan en este navegador hasta mandarlas) ---------- */
+const CLAVE='expediente-notas-v2';
+let N={d:{},q:{},otros:'',f:{}};
+try{
+  const v2=localStorage.getItem(CLAVE);
+  if(v2) N=Object.assign(N,JSON.parse(v2));
+  else{ const v1=JSON.parse(localStorage.getItem('expediente-comentarios-v1')||'{}'); N.q=v1.q||{}; N.otros=v1.otros||''; N.f=v1.f||{}; }
+}catch(e){}
+function guardar(){ try{ localStorage.setItem(CLAVE,JSON.stringify(N)); }catch(e){} barraEnvio(); }
 function mensaje(){
-  const bien=[], ref=[], resp=[];
-  for(const f of R.factores){ const c=C.f[f.id]; if(!c) continue;
-    if(c.voto==='bien') bien.push('• '+f.titulo+(c.nota?': '+c.nota.trim():''));
-    else if(c.voto==='reforzar'||(c.nota&&c.nota.trim())) ref.push('• '+f.titulo+(c.nota&&c.nota.trim()?': '+c.nota.trim():'')); }
-  for(const q of R.preguntas){ const t=(C.q[q.id]||'').trim(); if(t) resp.push('• '+q.titulo+': '+t); }
-  const otros=(C.otros||'').trim();
-  if(!bien.length&&!ref.length&&!resp.length&&!otros) return '';
-  const p=['Comentarios sobre el expediente de '+R.pareja.replace('&','y')+':'];
-  if(ref.length) p.push('','⚠️ Reforzar:',...ref);
-  if(bien.length) p.push('','✅ Está bien:',...bien);
+  const p=[],docs=[],resp=[],viejos=[];
+  for(const [tab,t] of Object.entries(N.d)){ if((t||'').trim()){ const d=DOCS[tab]; docs.push('• '+tab+(d?' ('+titulo(d)+')':'')+': '+t.trim()); } }
+  for(const q of (R.preguntas||[])){ const t=(N.q[q.id]||'').trim(); if(t) resp.push('• '+q.titulo+': '+t); }
+  for(const f of (R.factores||[])){ const c=N.f[f.id]; if(c&&(c.voto||(c.nota||'').trim())) viejos.push('• '+f.titulo+': '+(c.voto==='bien'?'está bien':'reforzar')+((c.nota||'').trim()?' — '+c.nota.trim():'')); }
+  const otros=(N.otros||'').trim();
+  if(!docs.length&&!resp.length&&!viejos.length&&!otros) return '';
+  p.push('Notas sobre el expediente de '+R.pareja.replace('&','y')+':');
+  if(docs.length) p.push('','📄 Sobre los documentos:',...docs);
   if(resp.length) p.push('','💬 Respuestas:',...resp);
+  if(viejos.length) p.push('','✅ Evaluación por partes:',...viejos);
   if(otros) p.push('','📝 Otros comentarios:',otros);
   return p.join('\n');
 }
-function actualizarEnvio(){
-  const nv=Object.values(C.f).filter(c=>c&&(c.voto||(c.nota||'').trim())).length, nq=Object.values(C.q).filter(t=>(t||'').trim()).length;
-  const n=nv+nq+((C.otros||'').trim()?1:0);
-  $('enviar').disabled=!n;
-  const t=$('sendTxt'); t.innerHTML='';
-  if(n){ t.append(el('b',null,n+(n===1?' comentario listo':' comentarios listos')),document.createTextNode(' · se los manda a '+R.contacto+' por WhatsApp')); }
-  else t.textContent='Marque «Está bien» o «Reforzar» en cada parte y envíenos sus comentarios.';
+function barraEnvio(){
+  const n=Object.values(N.d).filter(t=>(t||'').trim()).length+Object.values(N.q).filter(t=>(t||'').trim()).length+((N.otros||'').trim()?1:0);
+  $('enviar').classList.toggle('hidden',!n);
+  $('envTxt').textContent=n+(n===1?' nota lista':' notas listas');
+  $('wa').textContent='Enviar a '+R.contacto;
 }
-$('enviar').onclick=()=>{ const m=mensaje(); if(!m) return;
-  const num=(R.whatsapp||'').replace(/\D/g,''); window.open('https://wa.me/'+(num?num:'')+'?text='+encodeURIComponent(m),'_blank'); };
-$('copiar').onclick=async()=>{ const m=mensaje(); if(!m){aviso('Todavía no hay comentarios.');return;}
-  try{ await navigator.clipboard.writeText(m); aviso('Copiado. Péguelo en el chat con '+R.contacto+'.'); }catch(e){ aviso('No se pudo copiar.'); } };
+$('wa').onclick=()=>{ const m=mensaje(); if(!m) return; const num=(R.whatsapp||'').replace(/\D/g,''); window.open('https://wa.me/'+(num||'')+'?text='+encodeURIComponent(m),'_blank'); };
+$('copiar').onclick=async()=>{ const m=mensaje(); if(!m) return; try{ await navigator.clipboard.writeText(m); aviso('Copiado. Péguelo en el chat con '+R.contacto+'.'); }catch(e){ aviso('No se pudo copiar.'); } };
 
-/* ---------- íconos ---------- */
-const IC={
- casa:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/>',
- corazon:'<path d="M12 20s-7.5-4.6-9.3-9.2C1.4 7.4 3.6 4 7 4c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3.4 0 5.6 3.4 4.3 6.8C19.5 15.4 12 20 12 20z"/>',
- documento:'<path d="M6 2h8l5 5v15H6z"/><path d="M14 2v5h5M9 13h7M9 17h7"/>',
- medico:'<path d="M6 3v6a5 5 0 0 0 10 0V3"/><path d="M11 14v1.5a5.5 5.5 0 0 0 11 0V12"/><circle cx="22" cy="10" r="1.6"/>',
- tarjeta:'<rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20M6 15h4"/>',
- escudo:'<path d="M12 3 4 6v6c0 4.8 3.4 7.9 8 9 4.6-1.1 8-4.2 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/>',
- familia:'<circle cx="8" cy="7.5" r="3"/><circle cx="17" cy="8.5" r="2.4"/><path d="M2.5 20a5.5 5.5 0 0 1 11 0M14 20a4.5 4.5 0 0 1 7.5-3.4"/>',
- pasaporte:'<rect x="5" y="2" width="14" height="20" rx="2"/><circle cx="12" cy="10" r="3.2"/><path d="M9 17h6"/>',
- mascota:'<circle cx="5.5" cy="10" r="2"/><circle cx="9.5" cy="5.5" r="2"/><circle cx="14.5" cy="5.5" r="2"/><circle cx="18.5" cy="10" r="2"/><path d="M12 12c-3 0-6 3.5-6 6.3C6 20 7.3 21 9 21c1.2 0 2-.6 3-.6s1.8.6 3 .6c1.7 0 3-1 3-2.7 0-2.8-3-6.3-6-6.3z"/>',
- dinero:'<path d="M12 2v20"/><path d="M17 6.5c0-1.7-2.2-2.5-5-2.5S7 5 7 7.2c0 4.6 10 2.4 10 7.3 0 2.2-2.2 3.5-5 3.5s-5-.9-5-2.6"/>'
-};
-const svg=n=>'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+(IC[n]||IC.documento)+'</svg>';
-const NIVEL={debil:['Hay que reforzar',0],media:['A medias',1],fuerte:['Fuerte',2],listo:['Listo',3]};
+/* ---------- textos ---------- */
+const titulo=d=>(K&&K.titulos&&K.titulos[d.tab])||d.titulo;
+const NIVEL={debil:'Hay que reforzar',media:'A medias',fuerte:'Fuerte',listo:'Listo'};
+const chev=()=>{const s=el('span','chev');s.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';return s;};
+function paginas(n){return n+(n===1?' pág.':' págs.');}
 
-/* ---------- pintar ---------- */
-function fila(d){
-  const row=el('div','row'), t=el('div','t'), pr=el('div','prog'); pr.appendChild(el('i'));
-  t.append(el('div',null,d.titulo),el('small',null,d.paginas+(d.paginas===1?' página':' páginas')+' · '+mb(d.bytes)),pr);
-  const ra=el('div','ra'), bv=el('button',null,'Ver'), bd=el('button',null,'Descargar');
-  bv.onclick=()=>ver(d,pr,bv); bd.onclick=()=>bajar(d,pr,bd); ra.append(bv,bd);
-  row.append(el('div','tab',d.tab),t,ra); return row;
+/* ---------- hoja de detalle de un documento ---------- */
+let ultimoFoco=null;
+function abrirHoja(d,origen){
+  ultimoFoco=origen||document.activeElement;
+  // se baja por adelantado: así «Enviar o compartir» abre la hoja del iPhone al primer toque
+  if(d.bytes<10e6) doc(d).catch(()=>{});
+  const h=$('hoja'); h.innerHTML='';
+  const cab=el('div','cab'), t=el('h3',null,(d.tab?d.tab+' · ':'')+titulo(d)); t.id='hTit';
+  const x=el('button','cerrar','×'); x.setAttribute('aria-label','Cerrar'); x.onclick=cerrarHoja;
+  cab.append(t,x); h.appendChild(cab);
+  const g=el('div','grande'), info=el('div');
+  g.append(hojita(d,true),info);
+  if(LUGAR[d.tab]) info.appendChild(el('div','meta','Va en: '+LUGAR[d.tab]));
+  info.appendChild(el('div','meta',(d.paginas?paginas(d.paginas)+' · ':'')+mb(d.bytes)));
+  info.appendChild(el('p','en','En el PDF: '+(d.tab?'Tab '+d.tab+' – ':'')+d.titulo));
+  h.appendChild(g);
+  if(d.desc) h.appendChild(el('p','desc',d.desc));
+  const pr=el('div','prog'); pr.appendChild(el('i'));
+  const ac=el('div','acciones'), bv=el('button','btn prim','Ver el PDF'), bs=el('button','btn','Enviar o compartir'), bd=el('button','btn','Descargar');
+  bv.onclick=()=>ver(d,pr,bv); bs.onclick=()=>compartir(d,pr,bs); bd.onclick=()=>bajar(d,pr,bd);
+  ac.append(bv,bs,bd); h.append(ac,pr);
+  if(d.tab){
+    const lab=el('label',null,'Nota para '+R.contacto+' (opcional)'); lab.style.cssText='display:block;font-weight:600;margin:12px 0 6px';
+    const ta=el('textarea'); ta.placeholder='Por ejemplo: falta la página 2, o mándeme el original'; ta.value=N.d[d.tab]||'';
+    ta.oninput=()=>{ N.d[d.tab]=ta.value; guardar(); }; lab.htmlFor=ta.id='nota-'+d.tab.replace('.','-');
+    h.append(lab,ta);
+  }
+  $('capa').classList.remove('hidden'); document.body.style.overflow='hidden'; x.focus();
 }
-function pintar(){
-  $('enviarTxt').textContent='Enviar a '+R.contacto;
-  $('abogada').textContent=R.abogada; $('pareja').textContent=R.pareja; $('caso').textContent=R.caso;
-  for(const h of R.hechos){ const f=el('div','fact'); f.append(el('b',null,h.k),document.createTextNode(h.v)); $('hechos').appendChild(f); }
-  const c=M.conteo, tot=c.ok+c.part+c.no, ndocs=1+M.secciones.reduce((a,s)=>a+s.docs.length,0);
-  [[c.ok,'listos de la lista'],[c.part,'a medias'],[c.no,'faltan'],[ndocs,'documentos']].forEach(([n,t])=>{ const d=el('div','n',String(n)); d.appendChild(el('small',null,t)); $('nums').appendChild(d); });
-  [[c.ok,'#5fd394'],[c.part,'#f2b24c'],[c.no,'#ff8b80']].forEach(([n,col])=>{ const i=el('i'); i.style.width=(n/tot*100)+'%'; i.style.background=col; $('bar').appendChild(i); });
-  $('verIndice').onclick=()=>ver(M.inicio,null,$('verIndice'));
+function cerrarHoja(){ $('capa').classList.add('hidden'); document.body.style.overflow=''; if(ultimoFoco&&ultimoFoco.focus) ultimoFoco.focus(); }
+$('capa').addEventListener('click',e=>{ if(e.target===$('capa')) cerrarHoja(); });
+addEventListener('keydown',e=>{
+  if(e.key==='Escape'){ if(!$('visor').classList.contains('hidden')) $('vCerrar').click(); else if(!$('capa').classList.contains('hidden')) cerrarHoja(); }
+  if(e.key==='/'&&document.activeElement.tagName!=='INPUT'&&document.activeElement.tagName!=='TEXTAREA'){ e.preventDefault(); $('q').focus(); }
+});
 
-  // partes del caso, de la más débil a la más fuerte
-  const fs=[...R.factores].sort((a,b)=>NIVEL[a.nivel][1]-NIVEL[b.nivel][1]);
-  for(const f of fs){
-    const card=el('article','card f '+f.nivel), hd=el('div','hd'), ic=el('div','ic'); ic.innerHTML=svg(f.icono);
-    const tt=el('div'); tt.append(el('h3',null,f.titulo),el('span','badge '+f.nivel,NIVEL[f.nivel][0]));
-    hd.append(ic,tt); card.append(hd,el('p',null,f.resumen));
-    if(f.falta){ const fa=el('div','falta'); fa.append(el('b',null,'Falta:'),el('span',null,f.falta)); card.appendChild(fa); }
-    const ch=el('div','chips');
-    for(const t of f.tabs){ const d=DOCS[t]; if(!d) continue; const b=el('button','chip',t); b.title=d.titulo; b.onclick=()=>ver(d,null,b); ch.appendChild(b); }
-    card.appendChild(ch);
-    const st=C.f[f.id]||(C.f[f.id]={voto:'',nota:''});
-    const v=el('div','vote'), ok=el('button','ok','✓ Está bien'), rf=el('button','rf','Reforzar');
-    const ta=el('textarea'); ta.placeholder='¿Qué nos falta aquí o qué lo haría más fuerte?'; ta.value=st.nota||'';
-    const sync=()=>{ ok.setAttribute('aria-pressed',st.voto==='bien'); rf.setAttribute('aria-pressed',st.voto==='reforzar'); ta.classList.toggle('hidden',!(st.voto==='reforzar'||(st.nota||'').trim())); };
-    ok.onclick=()=>{ st.voto=st.voto==='bien'?'':'bien'; sync(); guardar(); };
-    rf.onclick=()=>{ st.voto=st.voto==='reforzar'?'':'reforzar'; sync(); guardar(); if(st.voto==='reforzar') ta.focus(); };
-    ta.oninput=()=>{ st.nota=ta.value; guardar(); };
-    v.append(ok,rf); card.append(v,ta); sync(); $('factores').appendChild(card);
+/* ---------- la carpeta ---------- */
+function papel(d){
+  const b=el('button','papel'); b.type='button';
+  b.append(hojita(d),el('span','tt',titulo(d)),el('span','pg',paginas(d.paginas)));
+  b.onclick=e=>abrirHoja(d,e.currentTarget); return b;
+}
+function postit(p){
+  const n=el('div','postit'+(p.estado==='en camino'?' encamino':''));
+  n.append(el('b',null,p.estado==='en camino'?'En camino':'Falta'),el('span','q',p.quien+(p.tab?' · '+p.tab:'')),el('span',null,p.texto));
+  return n;
+}
+function registrarPend(lista,lugar,color){ for(const p of (lista||[])) if(!p.repetido) PEND.push(Object.assign({lugar,color},p)); }
+function cuenta(nd,np){ return (nd?nd+(nd===1?' documento':' documentos'):'')+(nd&&np?' · ':'')+(np?'falta'+(np===1?' 1':'n '+np):''); }
+function bloquePapeles(tabs,pend,refs){
+  const g=el('div','papeles');
+  for(const t of (tabs||[])){ const d=DOCS[t]; if(d) g.appendChild(papel(d)); }
+  for(const p of (pend||[])) g.appendChild(postit(p));
+  const out=[g];
+  if(refs&&refs.length){ const r=el('div','refs'); for(const x of refs){ const d=DOCS[x.tab]; if(!d) continue; const b=el('button','ref'); b.append(el('b',null,'Copia de '+x.tab),document.createTextNode(x.texto)); b.onclick=e=>abrirHoja(d,e.currentTarget); r.appendChild(b); } out.push(r); }
+  return out;
+}
+function nivelDe(id){ const f=(R.factores||[]).find(x=>x.id===id); return f?f.nivel:''; }
+function pintarCarpeta(){
+  const S=K.sobre||{};
+  $('remite').append(...(S.remite||[]).map((t,i)=>i?el('div',null,t):el('b',null,t)));
+  $('para').append(...(S.para||[]).map((t,i)=>i?el('div',null,t):el('b',null,t)));
+  $('sello').textContent=S.sello||'BORRADOR';
+  { const m=(S.marca||'').split(' · '); if(m[0]) $('marcaSobre').append(el('div',null,m[0]),el('div',null,m.slice(1).join(' · '))); }
+  $('notaSobre').textContent=S.nota||'';
+  $('notaOrden').textContent=K.nota_orden||'';
+  let n=0;
+  for(const pz of K.piezas){
+    n++;
+    const li=el('li','pieza c-'+(pz.color||'papel')), det=el('details'), sum=el('summary');
+    det.dataset.pestana=n+' · '+(pz.tipo==='interno'?'Aparte':pz.tipo==='abogada'?'Primera hoja':pz.tipo==='opcional'?'Opcional':'Paquete');
+    const pt=el('span','pt'); pt.append(el('b',null,pz.titulo),el('small',null,pz.en||''),el('span','quien',pz.quien||''));
+    const lugarBase=pz.titulo; let nd=0,np=0;
+    const body=el('div','pz-body');
+    if(pz.texto) body.appendChild(el('p',null,pz.texto));
+    NOTAS.push({titulo:pz.titulo,en:pz.en||'',texto:pz.texto||'',lugar:'Pieza '+n+' del sobre',caja:li,det});
+    if(pz.encima&&pz.encima.length){ const e=el('div','encima'); e.appendChild(el('b',null,'Encima van, en este orden (los prepara la oficina; ustedes solo firman):')); const ol=el('ol'); pz.encima.forEach(x=>ol.appendChild(el('li',null,x))); e.appendChild(ol); body.appendChild(e);
+      NOTAS.push({titulo:'Formularios de la oficina: '+pz.titulo,en:pz.encima.join(' · '),texto:'Los prepara la oficina; ustedes solo los firman.',lugar:pz.titulo,caja:e,det,w:[3,3]}); }
+    if(pz.inicio&&M.inicio){ DOCS['']=M.inicio; const g=el('div','papeles'); const b=papel(Object.assign({},M.inicio,{tab:''})); b.querySelector('.tt').textContent='Índice y notas para la abogada (español)'; b.onclick=e=>abrirHoja(M.inicio,e.currentTarget); g.appendChild(b); body.appendChild(g); nd++; }
+    for(const dv of (pz.divisores||[])){
+      const box=el('section','divisor c-'+(pz.color||'papel')), pe=el('div','pestana'), tt=el('div');
+      tt.append(el('b',null,dv.titulo),el('small',null,dv.en||'')); pe.appendChild(tt);
+      const lugarDv=lugarBase+' › '+dv.titulo;
+      let dnd=0,dnp=0;
+      if(dv.texto) box.appendChild(el('p','div-texto',dv.texto));
+      if(dv.sellado){ const s=el('div','sellado'), m=el('div','mini'), tx=el('div'); tx.append(el('b',null,'Sobre sellado del médico'),el('div',null,'Va tal como lo entregó el médico; no se abre. Lo tiene '+R.contacto+'.')); s.append(m,tx); box.appendChild(s);
+        NOTAS.push({titulo:dv.titulo,en:dv.en,texto:dv.texto||'',lugar:lugarDv,caja:box,det}); }
+      (dv.tabs||[]).forEach(t=>{ LUGAR[t]=lugarDv; COLOR[t]=pz.color; if(DOCS[t]) dnd++; });
+      registrarPend(dv.pendientes,lugarDv,pz.color); dnp+=(dv.pendientes||[]).length;
+      box.prepend(pe);
+      box.append(...bloquePapeles(dv.tabs,dv.pendientes,dv.ref));
+      for(const gr of (dv.grupos||[])){
+        const gb=el('div','grupo'), gp=el('div','pestana'), gt=el('div'), lugarGr=lugarDv+' › '+gr.titulo;
+        const b=el('b',null,gr.titulo); const nv=nivelDe(gr.factor); if(nv&&NIVEL[nv]) b.appendChild(el('span','nivel '+nv,NIVEL[nv]));
+        gt.append(b,el('small',null,gr.en||'')); gp.appendChild(gt);
+        (gr.tabs||[]).forEach(t=>{ LUGAR[t]=lugarGr; COLOR[t]=pz.color; if(DOCS[t]) dnd++; });
+        registrarPend(gr.pendientes,lugarGr,pz.color); dnp+=(gr.pendientes||[]).length;
+        const gnd=(gr.tabs||[]).filter(t=>DOCS[t]).length, gnp=(gr.pendientes||[]).length;
+        gp.appendChild(el('span','n',cuenta(gnd,gnp)));
+        gb.append(gp,...bloquePapeles(gr.tabs,gr.pendientes,gr.ref)); box.appendChild(gb);
+      }
+      pe.appendChild(el('span','n',cuenta(dnd,dnp)));
+      nd+=dnd; np+=dnp; body.appendChild(box);
+    }
+    const est=el('span','estado '+(pz.tipo==='abogada'||pz.tipo==='opcional'||pz.tipo==='interno'?'abog':np?'falta':'ok'),
+      pz.tipo==='abogada'?'La hace la abogada':pz.tipo==='opcional'?'Lo decide la abogada':pz.tipo==='interno'?'No va en el sobre':np?(np===1?'Falta 1':'Faltan '+np):'Completo');
+    const barra=el('span','barra');
+    sum.append(barra,pt,est,chev()); det.append(sum,body); li.appendChild(det); $('pila').appendChild(li);
+    det.addEventListener('toggle',()=>{ if(det.open) cargarDentro(det); });
   }
+  // si algún PDF no quedó en ninguna parte de la carpeta, que igual se vea
+  const sueltos=Object.values(DOCS).filter(d=>d.tab&&!LUGAR[d.tab]);
+  if(sueltos.length){ const li=el('li','pieza c-gris'),det=el('details'),sum=el('summary'),pt=el('span','pt'); det.dataset.pestana='Otros';
+    pt.append(el('b',null,'Otros documentos'),el('small',null,'Todavía sin lugar en la carpeta')); sum.append(el('span','barra'),pt,chev());
+    const body=el('div','pz-body'),g=el('div','papeles'); sueltos.forEach(d=>{LUGAR[d.tab]='Otros documentos'; g.appendChild(papel(d));}); body.appendChild(g); det.append(sum,body); li.appendChild(det); $('pila').appendChild(li);
+    det.addEventListener('toggle',()=>{ if(det.open) cargarDentro(det); }); }
+}
 
-  // lo que falta, por persona
-  const grupos={}; R.faltan.forEach(x=>(grupos[x.quien]=grupos[x.quien]||[]).push(x.item));
-  for(const [q,items] of Object.entries(grupos)){
-    const card=el('div','card'), h=el('h3',null,q); h.appendChild(el('span','cnt',String(items.length)));
-    const ul=el('ul'); items.forEach(i=>{ const li=el('li'); li.append(el('span','box'),el('span',null,i)); ul.appendChild(li); });
-    card.append(h,ul); $('faltan').appendChild(card);
+/* ---------- lo que falta, preguntas, después, historia ---------- */
+function pintarResto(){
+  const grupos={}; PEND.forEach(p=>(grupos[p.quien]=grupos[p.quien]||[]).push(p));
+  // por persona, en el orden en que aparecen en la carpeta; «Los dos» al final
+  for(const q of Object.keys(grupos).sort((a,b)=>(a==='Los dos')-(b==='Los dos'))){
+    const items=grupos[q]; if(!items) continue;
+    const c=el('div','tarjeta pend-grupo'), h=el('h3',null,q+' · '+items.length), ul=el('ul');
+    for(const p of items){ const li=el('li'), tx=el('div'); const s=el('span',null,p.texto); if(p.estado==='en camino') s.appendChild(el('span','etq','en camino'));
+      tx.append(s,el('span','donde',p.lugar)); li.append(el('span','cuadro'),tx); ul.appendChild(li); }
+    c.append(h,ul); $('pend').appendChild(c);
   }
-
-  // preguntas
-  R.preguntas.forEach((q,i)=>{
-    const card=el('div','card q'), hd=el('div','hd'); hd.append(el('div','num',String(i+1)),el('h3',null,q.titulo));
-    const ta=el('textarea'); ta.placeholder='Su respuesta (opcional)'; ta.value=C.q[q.id]||'';
-    ta.oninput=()=>{ C.q[q.id]=ta.value; guardar(); };
-    card.append(hd,el('p',null,q.texto),ta); $('qs').appendChild(card);
+  (R.preguntas||[]).forEach(q=>{
+    const c=el('div','preg'); c.append(el('h3',null,q.titulo),el('p',null,q.texto));
+    const ta=el('textarea'); ta.placeholder='Su respuesta (opcional)'; ta.setAttribute('aria-label','Respuesta: '+q.titulo); ta.value=N.q[q.id]||'';
+    ta.oninput=()=>{ N.q[q.id]=ta.value; guardar(); }; c.appendChild(ta); $('qs').appendChild(c);
   });
-  $('otros').value=C.otros||''; $('otros').oninput=e=>{ C.otros=e.target.value; guardar(); };
-
-  // historia
-  const grandes=/novios|mudan|Boda|Pedida/;
-  for(const x of R.linea){ const li=el('li',grandes.test(x.t)?'big':''); li.append(el('span','d',x.f),el('span','dot'),el('span','t',x.t)); $('linea').appendChild(li); }
-
-  // documentos
-  $('docsLead').textContent=ndocs+' PDF ordenados como en el índice. Toque una sección para abrirla.';
-  $('zipMeta').textContent='Todos los PDF en sus carpetas, en un archivo de '+mb(M.total)+'.';
-  for(const s of M.secciones){
-    const det=el('details','card sec'), sum=el('summary');
-    sum.append(el('span','n',String(+s.num)),el('span',null,s.nombre),el('span','c',s.docs.length+(s.docs.length===1?' documento':' documentos')));
-    const chev=el('span','chev'); chev.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m9 6 6 6-6 6"/></svg>'; sum.appendChild(chev);
-    det.appendChild(sum); s.docs.forEach(d=>det.appendChild(fila(d))); $('secciones').appendChild(det);
-  }
-  actualizarEnvio();
+  $('qsLead').textContent='Puede responder aquí; las respuestas se le mandan a '+R.contacto+' con el botón de abajo.';
+  $('otros').value=N.otros||''; $('otros').oninput=e=>{ N.otros=e.target.value; guardar(); };
+  for(const x of (K.despues||[])){ const li=el('li'); li.append(el('b',null,x.t),el('span',null,x.d)); $('linea').appendChild(li); }
+  if(K.como&&K.como.length){ $('comoBox').classList.remove('hidden'); K.como.forEach(t=>$('como').appendChild(el('li',null,t))); }
+  for(const x of (R.linea||[])){ const li=el('li'); li.append(el('b',null,x.f),el('span',null,x.t)); $('historia').appendChild(li); }
 }
 
+/* ---------- buscador ---------- */
+const STOP=new Set(('de del la el los las y o u en un una unos unas para por con sin mi mis su sus suyo suya que a al lo le les me se nos tu tus es son esta este estos estas ese esa eso esto ella ellos usted ustedes the of and for to in on a an my his her your please copy '+
+  'favor porfa porfavor hola gracias mandame mandeme mandenos mande mandar mandarme enviar envie envieme envia enviame pasame paseme pasar necesito necesita necesitamos ocupo quiero queremos tiene tienes tenemos puede podria '+
+  'copia copias documento documentos prueba pruebas evidencia evidence proof tambien otra otro otras otros').split(' '));
+const norm=s=>(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/([a-z])-(\d)/g,'$1$2').replace(/(\d)\.(\d)/g,'$1§$2').replace(/[^a-z0-9§]+/g,' ').replace(/§/g,'.').replace(/\s+/g,' ').trim();
+let IDX=[],SYN=new Map(),FRASES=[];
+// una frase («acta de matrimonio») se busca como una sola palabra (actamat), que se agrega a cada texto que la contiene
+function conFrases(s){ let t=' '+s+' '; for(const [a,b] of FRASES) if(t.includes(' '+a+' ')) t+=b+' '; return t; }
+function prepararBuscador(){
+  for(const g of (K.sinonimos||[])){ const gn=g.map(norm); for(const w of gn){ const s=SYN.get(w)||new Set(); gn.forEach(x=>s.add(x)); SYN.set(w,s); } }
+  FRASES=Object.entries(K.frases||{}).map(([a,b])=>[norm(a),norm(b)]).sort((a,b)=>b[0].length-a[0].length);
+  const campos=l=>l.map(([s,w])=>[conFrases(norm(s)),w]);
+  const docs=[M.inicio,...M.secciones.flatMap(s=>s.docs)];
+  for(const d of docs){
+    const tab=d.tab||'';
+    IDX.push({d,tab,campos:campos([[tab?titulo(d):'indice notas abogada alertas preguntas lista',10],[(K.claves||{})[tab],9],[d.titulo,7],[LUGAR[tab]||'',4],[d.desc,3],[d.x,1]])});
+  }
+  for(const p of PEND) IDX.push({p,tab:p.tab||'',campos:campos([[p.texto,10],[p.quien,6],[p.lugar,4],[p.tab?(M.desc||{})[p.tab]:'',3]])});
+  for(const s of NOTAS){ const w=s.w||[10,6]; IDX.push({s,tab:'',campos:campos([[s.titulo,10],[s.en||'',w[0]],[s.texto,w[1]],[s.lugar,4]])}); }
+}
+function expandir(t){
+  const s=new Set([t]);
+  if(SYN.has(t)) SYN.get(t).forEach(x=>s.add(x));
+  else if(t.length>=4) for(const [w,g] of SYN) if(w.startsWith(t)) g.forEach(x=>s.add(x));
+  return [...s];
+}
+function buscar(texto,frases){
+  let q=' '+norm(texto)+' ';
+  if(frases) for(const [a,b] of FRASES) q=q.split(' '+a+' ').join(' '+b+' ');
+  const tokens=[...new Set(q.trim().split(' ').filter(t=>t&&(t.length>=2||/\d/.test(t))&&!STOP.has(t)))];
+  if(!tokens.length) return {n:0,res:[]};
+  // palabras que son sinónimas entre sí («boda», «wedding») cuentan como una sola idea
+  const ideas=[];
+  for(const t of tokens){
+    const ex=expandir(t), c=ideas.find(c=>ex.some(x=>c.set.has(x)));
+    if(c){ c.toks.add(t); ex.forEach(x=>c.set.add(x)); } else ideas.push({toks:new Set([t]),set:new Set(ex)});
+  }
+  const res=[];
+  for(const it of IDX){
+    let score=0,hits=0; const bests=[];
+    for(const c of ideas){
+      let best=0;
+      for(const t of c.toks) if(/^\d{1,2}\.\d{1,2}$/.test(t)&&(it.tab===t||it.tab===t.replace(/\.(\d)$/,'.0$1'))) best=60;
+      for(const e of c.set){
+        // lo que escribió la persona se busca también como comienzo de palabra (puede estar a medias); los sinónimos, como palabra entera
+        const propio=c.toks.has(e), f=propio?1:.8, entera=!propio||e.length<=2;
+        for(const [s,w] of it.campos){ if(w*f>best&&(entera?s.includes(' '+e+' '):s.includes(' '+e))) best=w*f; }
+      }
+      bests.push(best); if(best>0){ hits++; score+=best; }
+    }
+    if(hits) res.push({it,hits,bests,score:score+(it.p?-.5:0)});
+  }
+  res.sort((a,b)=>b.hits-a.hits||b.score-a.score);
+  return {n:ideas.length,res};
+}
+// lo que coincide con todas las palabras; si una frase («carta del empleador») no aparece tal cual, se buscan sus palabras sueltas
+function fuertesDe(r){
+  const completos=r.res.filter(x=>x.hits===r.n);
+  if(!completos.length) return null;
+  // fuerte: cada palabra coincide al menos con el 40 % de lo mejor que logró esa palabra (no basta con que coincida un nombre);
+  // si ninguno lo cumple en todas, los de mejor puntaje
+  const top=completos[0].bests.map((_,i)=>Math.max(...completos.map(x=>x.bests[i])));
+  let f=completos.filter(x=>x.bests.every((b,i)=>b>=top[i]*.4));
+  if(!f.length){ const t=Math.max(...completos.map(x=>x.score)); f=completos.filter(x=>x.score>=t*.6); }
+  return {fuertes:f.sort((a,b)=>b.score-a.score),completos};
+}
+function resultados(texto){
+  // primero lo que coincide con la frase («carta del empleador»); si es poco, se suma lo que tiene todas las palabras sueltas
+  const a=fuertesDe(buscar(texto,true)), b=fuertesDe(buscar(texto,false));
+  if(a||b){
+    const fuertes=a?a.fuertes.slice():[];
+    if(b&&fuertes.length<2) for(const x of b.fuertes) if(!fuertes.some(y=>y.it===x.it)) fuertes.push(x);
+    const top=fuertes.slice(0,12), resto=[];
+    for(const x of [...(a?a.completos:[]),...(b?b.completos:[])].sort((x,y)=>y.score-x.score))
+      if(!top.some(y=>y.it===x.it)&&!resto.some(y=>y.it===x.it)) resto.push(x);
+    return {todas:true,fuertes:top,resto};
+  }
+  const r=buscar(texto,true), parciales=r.res, tope=parciales.length?parciales[0].score:0, fuertes=parciales.filter(x=>x.score>=tope*.5).slice(0,12);
+  return {todas:false,fuertes,resto:parciales.filter(x=>!fuertes.includes(x))};
+}
+function filaResultado(r){
+  const it=r.it;
+  if(it.p){ const p=it.p, f=el('div','res falta'), info=el('div','info');
+    info.append(el('b',null,(p.estado==='en camino'?'En camino: ':'Falta: ')+p.texto),el('small',null,p.quien+' · '+p.lugar)); f.append(info); return f; }
+  if(it.s){ const s=it.s, f=el('div','res'), info=el('div','info'), ir=el('button',null,'Ver dónde va');
+    info.append(el('b',null,s.titulo),el('small',null,s.en&&s.en!==s.titulo?s.en:''),el('small',null,s.texto));
+    ir.onclick=()=>{ $('q').value=''; mostrarBusqueda(''); if(s.det) s.det.open=true; s.caja.scrollIntoView({behavior:'smooth'}); };
+    const acc=el('div','acc'); acc.appendChild(ir); f.append(info,acc); return f; }
+  const d=it.d, f=el('div','res'), info=el('div','info'), acc=el('div','acc');
+  const h=hojita(d.tab?d:Object.assign({},d,{tab:''}),true);
+  info.append(el('b',null,(d.tab?d.tab+' · ':'')+(d.tab?titulo(d):'Índice y notas para la abogada')),el('small',null,LUGAR[d.tab]||'Para la abogada (no va en el sobre)'),el('small',null,paginas(d.paginas)+' · '+mb(d.bytes)));
+  const pr=el('div','prog'); pr.appendChild(el('i')); info.appendChild(pr);
+  const bv=el('button',null,'Ver'), bs=el('button',null,'Enviar');
+  bv.onclick=()=>ver(d,pr,bv); bs.onclick=()=>compartir(d,pr,bs);
+  bv.setAttribute('aria-label','Ver '+(d.tab||'el índice')); bs.setAttribute('aria-label','Enviar o compartir '+(d.tab||'el índice'));
+  acc.append(bv,bs);
+  const abrir=el('button',null); abrir.className='btn'; abrir.style.cssText='border:0;padding:0;background:none;text-align:left;display:flex;gap:12px;align-items:center;flex:1;min-width:0';
+  abrir.append(h,info); abrir.onclick=e=>{ if(e.target.closest('.acc')) return; abrirHoja(d,abrir); };
+  f.append(abrir,acc); return f;
+}
+// al buscar, los resultados se ven desde arriba; al borrar la búsqueda, la carpeta vuelve a donde estaba
+let posVista=null;
+function mostrarBusqueda(texto){
+  const box=$('resultados'); box.innerHTML='';
+  const vacio=!texto.trim();
+  if(!vacio&&posVista===null) posVista=scrollY;
+  $('qx').classList.toggle('hidden',vacio);
+  $('vista').classList.toggle('hidden',!vacio); box.classList.toggle('hidden',vacio);
+  if(vacio){ if(posVista!==null){ const y=posVista; posVista=null; scrollTo(0,y); } return; }
+  scrollTo(0,0);
+  const {todas,fuertes,resto}=resultados(texto);
+  if(!fuertes.length){ const v=el('div','vacio'); v.append(el('b',null,'No encontré «'+texto.trim()+'».'),el('p',null,'Pruebe con otra palabra, en español o en inglés: acta, pasaporte, I-94, impuestos, talones, contrato, seguro, fotos. Si es algo que todavía no tenemos, puede estar en «Lo que falta».')); box.appendChild(v); return; }
+  // primero lo que más se parece; lo que solo se menciona de pasada queda detrás de «Ver más»
+  box.appendChild(el('p','res-cab',(todas?'':'Nada coincide con todas las palabras; esto se parece: ')+fuertes.length+(fuertes.length===1?' resultado':' resultados')));
+  fuertes.forEach(r=>box.appendChild(filaResultado(r)));
+  if(resto.length){
+    const mas=el('button','btn',resto.length===1?'Ver 1 documento más que lo menciona':'Ver '+resto.length+' documentos más que lo mencionan'); mas.style.width='100%';
+    mas.onclick=()=>{ mas.remove(); resto.slice(0,40).forEach(r=>box.appendChild(filaResultado(r))); };
+    box.appendChild(mas);
+  }
+}
+let tq=null;
+$('q').addEventListener('input',e=>{ clearTimeout(tq); tq=setTimeout(()=>mostrarBusqueda(e.target.value),120); });
+$('q').addEventListener('keydown',e=>{ if(e.key==='Enter') e.target.blur(); });
+$('qx').onclick=()=>{ $('q').value=''; mostrarBusqueda(''); $('q').focus(); };
+
+function atajos(){
+  const a=$('atajos');
+  const ir=(t,id,fuerte)=>{ const b=el('button',fuerte?'fuerte':null,t); b.onclick=()=>{ $('q').value=''; mostrarBusqueda(''); $(id).scrollIntoView({behavior:'smooth'}); }; a.appendChild(b); };
+  ir('Lo que falta ('+PEND.length+')','pendientes',true);
+  for(const t of ['acta de matrimonio','pasaporte','I-94','impuestos','talones de pago','contrato','seguro','estados de cuenta','fotos de la boda']){
+    const b=el('button',null,t); b.onclick=()=>{ $('q').value=t; mostrarBusqueda(t); }; a.appendChild(b);
+  }
+  ir('Preguntas','preguntas'); ir('Después de enviarlo','despues');
+}
+
+/* ---------- arranque ---------- */
+function pintar(){
+  $('sub').textContent=R.pareja+' · '+R.caso;
+  for(const h of (R.hechos||[])){ const s=el('span'); s.append(el('b',null,h.k+': '),document.createTextNode(h.v)); $('hechos').appendChild(s); }
+  pintarCarpeta(); pintarResto(); prepararBuscador(); atajos();
+  const ndocs=1+M.secciones.reduce((a,s)=>a+s.docs.length,0), npag=[M.inicio,...M.secciones.flatMap(s=>s.docs)].reduce((a,d)=>a+(d.paginas||0),0);
+  [[ndocs,'documentos'],[npag,'páginas'],[PEND.length,'cosas por conseguir']].forEach(([n,t])=>{ const d=el('div'); d.append(el('b',null,String(n)),el('small',null,t)); $('cifras').appendChild(d); });
+  $('zipMeta').textContent='Todos los PDF en sus carpetas, en un archivo de '+mb(M.total)+'.';
+  $('verIndice').onclick=()=>ver(M.inicio,null,$('verIndice'));
+  $('pie').textContent='Actualizado el '+M.actualizado+'. '+R.abogada+'.';
+  barraEnvio();
+}
 (async()=>{
   const k=new URLSearchParams(location.hash.slice(1)).get('k');
   if(!k){ fallo('Este enlace está incompleto','Para ver el expediente necesita el enlace completo que le enviaron.'); return; }
@@ -459,12 +738,12 @@ function pintar(){
     KEY=await crypto.subtle.importKey('raw',b64u(k),{name:'AES-GCM'},false,['decrypt']);
     M=JSON.parse(new TextDecoder().decode(await descifrar(await bajarCifrado('m.bin?t='+Date.now()))));
   }catch(e){ console.error(e); fallo('No se pudo abrir','El enlace no es correcto o está incompleto. Copie el enlace completo, incluida la parte que va después de «#».'); return; }
-  R=M.resumen; M.secciones.forEach(s=>s.docs.forEach(d=>DOCS[d.tab]=d));
+  R=M.resumen; K=M.carpeta;
+  M.secciones.forEach(s=>s.docs.forEach(d=>DOCS[d.tab]=d));
+  if(!K){ fallo('Falta la carpeta','Esta versión del expediente no trae el orden de la carpeta. Avísele a quien le mandó el enlace.'); return; }
   document.title='Expediente: '+R.pareja;
-  pintar();
-  // los enlaces del menú no deben borrar la llave del link
-  document.querySelectorAll('a[data-go]').forEach(a=>a.onclick=e=>{ e.preventDefault(); $(a.getAttribute('href').slice(1)).scrollIntoView({behavior:'smooth'}); });
   $('msg').classList.add('hidden'); $('app').classList.remove('hidden');
+  pintar();
 })();
 </script>
 </body>
